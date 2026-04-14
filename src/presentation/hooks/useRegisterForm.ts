@@ -14,24 +14,33 @@ const useRegisterForm = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [message, setMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const submit = () => {
+  const submit = async () => {
     if (password !== confirmPassword) {
       setMessage('Las contraseñas no coinciden.');
       setIsSuccess(false);
       return;
     }
 
-    const result = register({ name, email, password });
-    setMessage(result.message);
-    setIsSuccess(result.ok);
+    setIsLoading(true);
+    try {
+      const result = await register({ name, email, password });
+      setMessage(result.message);
+      setIsSuccess(result.ok);
 
-    if (result.ok) {
-      setName('');
-      setEmail('');
-      setPassword('');
-      setConfirmPassword('');
-      navigation.navigate('Home');
+      if (result.ok) {
+        setName('');
+        setEmail('');
+        setPassword('');
+        setConfirmPassword('');
+        navigation.navigate('Home');
+      }
+    } catch (error) {
+      setMessage('Error de conexión');
+      setIsSuccess(false);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -42,6 +51,7 @@ const useRegisterForm = () => {
     confirmPassword,
     message,
     isSuccess,
+    isLoading,
     setName,
     setEmail,
     setPassword,

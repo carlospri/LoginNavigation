@@ -12,16 +12,25 @@ const useLoginForm = () => {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const submit = () => {
-    const result = login({ email, password });
-    setMessage(result.message);
-    setIsSuccess(result.ok);
+  const submit = async () => {
+    setIsLoading(true);
+    try {
+      const result = await login({ email, password });
+      setMessage(result.message);
+      setIsSuccess(result.ok);
 
-    if (result.ok) {
-      setEmail('');
-      setPassword('');
-      navigation.navigate('Home');
+      if (result.ok) {
+        setEmail('');
+        setPassword('');
+        navigation.navigate('Home');
+      }
+    } catch (error) {
+      setMessage('Error de conexión');
+      setIsSuccess(false);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -30,6 +39,7 @@ const useLoginForm = () => {
     password,
     message,
     isSuccess,
+    isLoading,
     setEmail,
     setPassword,
     submit,
