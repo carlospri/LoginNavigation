@@ -1,6 +1,12 @@
 import axios from 'axios';
+import { Platform } from 'react-native';
 
-const API_BASE_URL = 'http://localhost:3000/api';
+const API_HOST = Platform.select({
+  android: '10.0.2.2',
+  default: 'localhost',
+});
+
+const API_BASE_URL = `http://${API_HOST}:3000/api`;
 
 const api = axios.create({
   baseURL: API_BASE_URL,
